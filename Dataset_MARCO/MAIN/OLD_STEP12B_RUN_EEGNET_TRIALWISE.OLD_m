@@ -1,0 +1,171 @@
+%% =========================================================================
+% STEP12B_RUN_EEGNET_TRIALWISE
+%% =========================================================================
+
+%% =========================================================================
+% RESET MATLAB + PYTHON
+%% =========================================================================
+
+clear
+close all
+clc
+clear function
+clear classes
+%% RESET PYTHON ENVIRONMENT
+try
+    pe = pyenv;
+
+    if strcmp(pe.ExecutionMode, "OutOfProcess")
+        terminate(pyenv);
+        fprintf('Python OutOfProcess environment terminated.\n');
+    else
+        fprintf(['Python is InProcess: use py.importlib.reload ', ...
+                 'or restart MATLAB to reload modified .py files.\n']);
+    end
+catch ME
+    warning('Python environment reset failed: %s', ME.message);
+end
+%% =========================================================================
+% PATHS
+%% =========================================================================
+
+projectRoot = ...
+    'C:\Users\mirco\Desktop\X-SONANCE\Dataset_MARCO';
+
+datasetDir = ...
+    fullfile(projectRoot,...
+    'STEP12A_DEEP_DATASET');
+
+outdir = ...
+    fullfile(projectRoot,...
+    'STEP12B_RUN_EEGNET_TRIALWISE');
+
+if ~exist(outdir,'dir')
+    mkdir(outdir);
+end
+
+trainFile = ...
+    fullfile(datasetDir,...
+    'EEG_train.mat');
+
+testFile = ...
+    fullfile(datasetDir,...
+    'EEG_test.mat');
+
+%% =========================================================================
+% PYTHON ENV
+%% =========================================================================
+
+pyDir = ...
+    'C:\Users\mirco\Desktop\X-SONANCE\XSONANCE_PY\';
+
+pythonExe = ...
+    'C:\Users\mirco\Desktop\X-SONANCE\XSONANCE_PY\NetEnv\Scripts\python.exe';
+
+%% =========================================================================
+% CHECK
+%% =========================================================================
+
+assert(isfile(trainFile), ...
+    'EEG_train.mat not found');
+
+assert(isfile(testFile), ...
+    'EEG_test.mat not found');
+
+%% =========================================================================
+% PYTHON ENV
+%% =========================================================================
+pe = pyenv;
+
+if pe.Status == "NotLoaded"
+
+    pyenv( ...
+        'Version', ...
+        pythonExe);
+
+    pe = pyenv;
+
+end
+
+fprintf('\n');
+fprintf('========================================\n');
+fprintf('PYTHON ENV\n');
+fprintf('========================================\n');
+
+disp(pe)
+
+fprintf('Python executable:\n');
+disp(pe.Executable)
+
+fprintf('========================================\n');
+%% =========================================================================
+% SUBJECT INFO
+%% =========================================================================
+
+load(trainFile,'EEG_train');
+
+num_channels = ...
+    size(EEG_train(1).eeg,1);
+
+fsample = 250;
+
+n_classes = ...
+    numel(unique([EEG_train.trialType]));
+
+%% =========================================================================
+% RUN EEGNET
+%% =========================================================================
+
+currentDir = pwd;
+
+cd(pyDir);
+
+mainPyDir = ...
+    fullfile(pyDir,'Main_py');
+
+if ~any(strcmp(cell(py.sys.path),mainPyDir))
+    insert(py.sys.path,int32(0),mainPyDir);
+end
+
+fprintf('Main_py path:\n');
+disp(mainPyDir)
+mod = py.importlib.import_module('EEGnet_eeg');
+disp('EEGnet_eeg imported correctly')
+
+py.importlib.reload(mod);
+
+result = ...
+    py.EEGnet_eeg.EEGnet_process( ...
+    trainFile,...
+    testFile,...
+    int32(num_channels),...
+    int32(fsample),...
+    int32(n_classes));
+
+accuracy = ...
+    double(result);
+
+cd(currentDir);
+
+%% =========================================================================
+% RESULTS
+%% =========================================================================
+
+fprintf('\n');
+fprintf('========================================\n');
+fprintf('EEGNET TRIALWISE\n');
+fprintf('========================================\n');
+
+fprintf('Accuracy : %.4f\n', ...
+    accuracy);
+
+fprintf('========================================\n');
+
+%% =========================================================================
+% SAVE
+%% =========================================================================
+
+save(fullfile( ...
+    outdir,...
+    'EEGNet_Result.mat'),...
+    'accuracy');

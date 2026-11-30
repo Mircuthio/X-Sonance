@@ -1,0 +1,16 @@
+DEEPNET LOSO TIME-WINDOW RESULTS
+===================================
+
+Network: DeepNet
+Conv filters: (25, 50, 100, 200)
+Dropout: 0.5
+Epochs: 200
+
+Batch size: 32
+
+Subjects: 5
+Time windows: 1
+
+Window summary
+--------------
+-500_1000: mean ACC = 0.5076, SD = 0.0178, SEM = 0.0080, mean balanced ACC = 0.5088, mean F1 macro = 0.4957, mean MCC = 0.0177, N subjects = 5

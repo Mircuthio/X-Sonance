@@ -1,0 +1,17 @@
+SHALLOWNET LOSO TIME-WINDOW RESULTS
+===================================
+
+Network: ShallowNet
+Filters: 40
+Epochs: 200
+Batch size: 32
+
+Kernel length: 13
+Pool length: 35
+Pool stride: 7
+Subjects: 5
+Time windows: 1
+
+Window summary
+--------------
+-500_1000: mean ACC = 0.5021, SD = 0.0119, SEM = 0.0053, mean balanced ACC = 0.5015, mean F1 macro = 0.4906, mean MCC = 0.0027, N subjects = 5

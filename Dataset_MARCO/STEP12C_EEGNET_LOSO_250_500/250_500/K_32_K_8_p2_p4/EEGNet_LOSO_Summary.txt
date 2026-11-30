@@ -1,0 +1,23 @@
+EEGNET LOSO RESULTS
+===================
+
+Window : [250,500] ms
+
+Mean ACC : 0.5138
+Std ACC : 0.0374
+
+Mean BA : 0.5146
+Std BA : 0.0382
+
+Mean F1 : 0.5081
+Std F1 : 0.0419
+
+Network parameters
+------------------
+F1 = 8
+F2 = 16
+Kernel1 = 32
+Kernel2 = 8
+Pool1 = 2
+Pool2 = 4
+Dropout = 0.5

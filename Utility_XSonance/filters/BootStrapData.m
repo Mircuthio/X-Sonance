@@ -68,8 +68,8 @@ for icl=1:nClasses
     end
 end
 if ifclass
-    out.data_trials =data_trials;
-    data_trials     =cl_data_trials;
+    out.data_trials = data_trials;
+    data_trials     = cl_data_trials;
 else
     out.data_trials =cl_data_trials;
 end

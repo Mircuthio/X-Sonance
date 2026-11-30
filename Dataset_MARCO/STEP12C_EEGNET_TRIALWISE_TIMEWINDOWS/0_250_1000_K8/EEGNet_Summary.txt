@@ -1,0 +1,12 @@
+EEGNET ITERATED TIME-WINDOW RESULTS
+===================================
+
+Iterations: 10
+Time windows: 4
+
+Window summary
+--------------
+W00_[0_250]ms: mean ACC = 0.5003, SD = 0.0284, SEM = 0.0090, mean balanced ACC = 0.5003, mean F1 macro = 0.4985, mean F1 weighted = 0.4985, N = 10
+W01_[250_500]ms: mean ACC = 0.5544, SD = 0.0190, SEM = 0.0060, mean balanced ACC = 0.5544, mean F1 macro = 0.5497, mean F1 weighted = 0.5497, N = 10
+W02_[500_750]ms: mean ACC = 0.5072, SD = 0.0235, SEM = 0.0074, mean balanced ACC = 0.5072, mean F1 macro = 0.5037, mean F1 weighted = 0.5036, N = 10
+W03_[750_1000]ms: mean ACC = 0.4984, SD = 0.0263, SEM = 0.0083, mean balanced ACC = 0.4984, mean F1 macro = 0.4975, mean F1 weighted = 0.4975, N = 10

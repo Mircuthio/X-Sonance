@@ -1,0 +1,14 @@
+EEGNET WITHIN-SUBJECT RESULTS
+===================================
+
+Window: -500_1000
+Subjects: 5
+Folds per subject: 2
+
+Subject summary
+--------------
+Subj1: mean ACC = 0.5802, SD = 0.0390, mean balanced ACC = 0.5810, mean F1 macro = 0.5802, mean MCC = 0.1622, N folds = 2
+Subj2: mean ACC = 0.5364, SD = 0.0161, mean balanced ACC = 0.5363, mean F1 macro = 0.5346, mean MCC = 0.0730, N folds = 2
+Subj3: mean ACC = 0.5431, SD = 0.0000, mean balanced ACC = 0.5420, mean F1 macro = 0.5377, mean MCC = 0.0859, N folds = 2
+Subj4: mean ACC = 0.5470, SD = 0.0376, mean balanced ACC = 0.5472, mean F1 macro = 0.5454, mean MCC = 0.0950, N folds = 2
+Subj5: mean ACC = 0.5939, SD = 0.0503, mean balanced ACC = 0.5938, mean F1 macro = 0.5937, mean MCC = 0.1878, N folds = 2

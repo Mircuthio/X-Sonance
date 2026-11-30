@@ -1,0 +1,9 @@
+EEGNET LOSO TIME-WINDOW RESULTS
+===================================
+
+Subjects: 5
+Time windows: 1
+
+Window summary
+--------------
+-500_1000: mean ACC = 0.5216, SD = 0.0359, SEM = 0.0160, mean balanced ACC = 0.5225, mean F1 macro = 0.5122, mean MCC = 0.0452, N subjects = 5

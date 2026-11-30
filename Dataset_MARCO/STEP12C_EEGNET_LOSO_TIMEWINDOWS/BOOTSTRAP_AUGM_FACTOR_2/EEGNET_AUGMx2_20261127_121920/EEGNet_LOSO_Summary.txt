@@ -1,0 +1,18 @@
+EEGNET LOSO TIME-WINDOW RESULTS
+===================================
+
+Dataset root: C:\Users\mirco\Desktop\X-SONANCE\Dataset_MARCO\STEP12B_DEEP_DATASET_LOSO_TIMEWINDOWS\BOOTSTRAP_AUGM_FACTOR_2
+Subjects: 5
+Time windows: 1
+
+Dataset configuration
+---------------------
+UseSubEpochs: False
+UseBootStrapData: False
+BootStrap_N: 50
+UseBootStrapTrialsAugmentation: True
+BootStrapData_Factor: 2
+
+Window summary
+--------------
+-500_1000: mean ACC = 0.5014, SD = 0.0078, SEM = 0.0035, mean balanced ACC = 0.5000, mean F1 macro = 0.3340, mean MCC = 0.0000, N subjects = 5
